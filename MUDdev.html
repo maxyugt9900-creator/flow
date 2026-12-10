@@ -1,0 +1,64 @@
+<html>
+
+<head>
+    <script>
+
+       
+        function GREAT_GT9900() {
+            var e = document.getElementById("GT9900");
+            
+            var UserSelect = e.options[e.selectedIndex].value;
+           
+            if (UserSelect == 'yes')
+                alert(e.options[e.selectedIndex].value);
+            else if (UserSelect == 'no')
+                alert("87");
+        }
+    </script>
+<title>
+    第一部
+</title>
+</head>
+<body>
+
+<pre>
+故事開始了
+</pre>
+   <br>
+     <button type="button" onclick="location.href = 'R.html'"><img src="R.jpg" style="width:100px;height:100px;font-size:50px;"></button>
+    <pre>
+          名字:里卡特  說明:休息拳法的少年，師傅是拳四郎，精通北斗神拳，一天師傅為了打倒強敵而出門而不知去向，里卡特為了尋找師傅踏上旅途。
+   </pre>
+    </br>
+    <br>
+    <button type="button" onclick="location.href = 'G.html'"><img src="G.jpg" style="width:100px;height:100px;font-size:50px;"></button>
+    <pre>
+          名字:凱爾  說明:從未來來到現代的少年，精通烈風拳，在未來了解神秘組織的惡行，為了阻止悲劇發生而乘著時光機來到現代。
+   </pre>
+    </br>
+    <br>
+    <button type="button" onclick="location.href = 'C.html'"><img src="C.jpg" style="width:100px;height:100px;font-size:50px;"></button>
+    <pre>
+          名字:龍子  說明:XX高中的女學生，是位不折不扣的大姊頭，但校園內常有是是非非發生，不乏靈異事件、同學霸凌，為了守護校園的和平而跳出來戰鬥。
+   </pre>
+    </br>
+    <br>
+    <button type="button" onclick="location.href = 'E.html'"><img src="E.jpg" style="width:100px;height:100px;font-size:50px;"></button>
+    <pre>
+          名字:菲麗絲  說明:是位改造人類，跨次元而行動，為了阻止神秘組織的實驗而行動，改造他的人似乎也跟神秘組織有牽連。
+   </pre>
+    </br>
+    
+        <form onSubmit="GREAT_GT9900();">
+            Are you cool?<BR>
+            <select id='GT9900'>
+                <option selected="selected">yes</option>
+                <option>no</option>
+                <option>undecided</option>
+            </select>
+            <input type="submit">
+        </form>
+    
+    
+</body>
+</html>
