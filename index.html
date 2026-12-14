@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心流智慧導航｜HeartFlow Navigator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#142845,transparent 60%),#060d19;color:#eff6ff;font:16px/1.6 system-ui,sans-serif;min-height:100vh}main{width:min(980px,93%);margin:auto;padding:24px 0}header,.row,.title{display:flex;align-items:center;gap:10px}header,.title{justify-content:space-between}header{margin-bottom:22px}b{letter-spacing:2px;font-size:15px}b span,em{color:#58efce;font-style:normal}small,p,footer{color:#a5b9d3;font-size:14px}button,input,select{font:inherit;color:inherit;background:#14243b;border:1px solid #314660;border-radius:13px;padding:10px 14px;min-height:46px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#58efce;background:#20354f}button:disabled{opacity:.65}input{width:100%;background:#081424}input::placeholder{color:#869eb9}input:focus{outline:2px solid #58efce}button{white-space:nowrap}.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#142d53,#10304a);padding:30px;border:1px solid #315377}.hero svg{position:absolute;right:0;top:0;height:100%;width:62%;mask-image:linear-gradient(90deg,transparent,#000 42%)}.hero div{position:relative;pointer-events:none}.hero small{color:#74f4d4;font-size:12px;letter-spacing:3px}h1{margin:6px 0;font-size:clamp(28px,4vw,42px);letter-spacing:2px}h2{font-size:18px;margin:0}p{margin:6px 0 0}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}section{border:1px solid #223750;border-radius:20px;background:#0c192be8;padding:22px}label{display:block;color:#b2c7e0;font-size:14px;margin:15px 0 6px}.row>*:first-child{flex:1}.hot,.hot:hover{background:#57efcc;color:#052c31;font-weight:bold;border:0}.hot:hover{background:#91ffe4}.go{width:100%;margin-top:18px;font-size:18px;padding:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tiles button{padding:11px 3px;font-size:15px}.tiles i{display:block;font-style:normal;font-size:22px}.link{color:#65ebd4;border:none;padding:0 3px;background:none;font-size:14px}.saved{margin-top:16px}.saved .row{margin-top:8px}.saved .row button:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}footer{padding:16px 4px;font-size:13px}#status{overflow-wrap:anywhere}#msg{color:#ffe498}.chip{border-radius:40px;font-size:14px}#mic{font-size:14px}details{margin-top:10px}summary{cursor:pointer;color:#aad8f4}audio{width:100%;margin-top:8px}input[type=file]{font-size:14px;margin-top:8px}#clear[hidden]{display:none}
+@media(max-width:730px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding-top:14px}.hero{padding:20px 15px}.hero svg{width:60%;opacity:.75}.hero small{letter-spacing:1px}.hero p{max-width:60%}header{margin-bottom:12px}b{font-size:13px}.row{gap:6px}button,select{padding:10px}#mic{padding:8px}h2{font-size:17px}}
+</style>
+<main>
+<header><b><span>◢</span> HEARTFLOW</b><button id="loc" class="chip">◎ 取得定位</button></header>
+<div class="hero">
+<svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="roads" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0H90V70H0V0M0 35H90M39 0V35M66 35V70" fill="none" stroke="#355b77" stroke-width="2"/></pattern><pattern id="stars" width="109" height="83" patternUnits="userSpaceOnUse"><circle cx="7" cy="20" r="1" fill="white"/><circle cx="45" cy="68" r="1.4" fill="#8ddaff"/></pattern></defs>
+<path fill="#0a4761" d="M0 0H520V190H0Z"/><path fill="#152e50" d="M0 0H520V80L460 108L453 94L360 137L367 153L285 190H0Z"/><path fill="url(#roads)" d="M0 0H520V80L460 108L453 94L360 137L367 153L285 190H0Z"/><path fill="url(#stars)" d="M0 0H520V190H0Z"/>
+<path d="M404 190L520 138" stroke="#27728a" stroke-width="30"/><path d="M210 139L285 105L299 135L374 101L358 67L424 38" stroke="#58efce" fill="none" stroke-width="5" stroke-linejoin="round"/><circle cx="210" cy="139" r="23" fill="#58efce" opacity=".2"/><circle cx="210" cy="139" r="9" stroke="white" stroke-width="3" fill="#18b8a8"/><circle cx="424" cy="38" r="12" stroke="#fff" stroke-width="4" fill="#ff806d"/>
+</svg>
+<div><small>HEARTFLOW / NAVIGATOR</small><h1>心流智慧導航</h1><p>選個目的地，交給 Google 地圖帶路。</p></div></div>
+<div class="grid">
+<section><div class="title"><h2>規劃路線</h2><button class="link" id="clear" hidden>清除定位</button></div>
+<form id="route">
+<label for="origin">起點</label><input id="origin" placeholder="由 Google 地圖判斷目前位置" maxlength="200">
+<p id="status" role="status">也可手動輸入地址或地標。</p>
+<label for="dest">目的地</label><div class="row"><input id="dest" required placeholder="例：駁二藝術特區" maxlength="200"><button type="button" id="mic">語音</button></div>
+<label for="mode">交通方式</label><div class="row"><select id="mode"><option value="two-wheeler">機車</option><option value="driving">汽車</option><option value="walking">步行</option><option value="transit">大眾運輸</option><option value="bicycling">自行車</option></select><button type="button" id="save">☆ 收藏</button></div>
+<button class="hot go">開啟 Google 地圖導航　↗</button><p id="msg" role="status"></p>
+</form></section>
+<section><div class="title"><h2>附近探索</h2><button class="link" id="random">隨機選一站 ↻</button></div>
+<div class="tiles" id="tiles"></div>
+<form class="row" id="search"><input aria-label="搜尋類別" id="keyword" placeholder="自訂類別，如牛排館" required maxlength="120"><button>搜尋 ↗</button></form>
+<p>依起點搜尋，留白時由地圖判斷位置。隨機選站會從收藏或高雄景點中挑選。</p></section></div>
+<section class="saved"><div class="title"><h2>我的收藏</h2><small>僅存於此瀏覽器</small></div><div id="list"></div></section>
+<footer>定位僅取得一次。開啟地圖時，起點與查詢內容會送往 Google。機車模式依地區及裝置支援，出發前請確認路線。語音辨識可能由瀏覽器的線上服務處理。
+<details><summary>旅途音樂 · 選取裝置上的歌曲</summary><input type="file" id="songs" accept="audio/*" multiple aria-label="選取歌曲"><p id="track"></p><audio controls id="player"></audio></details></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),originBox=el('origin'),dest=el('dest'),msg=el('msg'),statusBox=el('status'),key='hf.navigator.places.v1';
+let places=[],last='',request=0;
+try{const data=JSON.parse(localStorage.getItem(key));if(Array.isArray(data))places=data.filter(x=>typeof x==='string'&&x.trim())}catch{}
+function persist(next){try{localStorage.setItem(key,JSON.stringify(next));places=next;render();return true}catch{msg.textContent='瀏覽器無法儲存收藏，請檢查儲存空間或隱私設定。';return false}}
+function choose(x){dest.value=x;msg.textContent='已選擇「'+x+'」，確認交通方式後即可出發。';dest.focus()}
+function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+function render(){const box=el('list');box.replaceChildren();if(!places.length){let p=document.createElement('p');p.textContent='輸入常去的地點，再按「☆ 收藏」。';box.append(p)}
+places.forEach((x,i)=>{let row=document.createElement('div');row.className='row';let del=button('移除',()=>{if(confirm('移除「'+x+'」？'))persist(places.filter((_,j)=>i!==j))});del.className='link';row.append(button('★　'+x,()=>choose(x)),del);box.append(row)})}
+render();
+el('save').onclick=()=>{const x=dest.value.trim();if(!x){dest.focus();msg.textContent='請先輸入目的地。';return}if(places.includes(x))msg.textContent='這個地點已收藏。';else if(persist([x,...places]))msg.textContent='已加入收藏。'};
+dest.oninput=()=>msg.textContent='';
+el('random').onclick=()=>{const pool=(places.length?places:['高雄駁二藝術特區','高雄壽山動物園','高雄市立美術館','高雄旗津彩虹教堂','高雄衛武營國家藝術文化中心']).filter(x=>x!==dest.value);choose(pool[Math.floor(Math.random()*pool.length)]||places[0])};
+function reset(){request++;el('loc').disabled=false;last='';el('clear').hidden=true;statusBox.textContent=originBox.value?'以手動輸入的起點為準。':'由 Google 地圖判斷目前位置。'}
+originBox.oninput=reset;el('clear').onclick=()=>{originBox.value='';reset()};
+el('loc').onclick=()=>{
+ if(!navigator.geolocation){statusBox.textContent='此環境無法定位，請手動輸入起點。';return}
+ const id=++request;el('loc').disabled=true;statusBox.textContent='正在取得位置…';
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{if(id!==request)return;el('loc').disabled=false;last=c.latitude.toFixed(6)+','+c.longitude.toFixed(6);originBox.value=last;el('clear').hidden=false;statusBox.textContent='已定位，誤差約 '+Math.round(c.accuracy)+' 公尺。移動後請重新定位。'},err=>{if(id!==request)return;el('loc').disabled=false;statusBox.textContent=(err.code===1?'未允許定位。':'定位失敗。')+'可手動輸入或留白。'},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
+function maps(kind,params){let u=new URL('https://www.google.com/maps/'+kind+'/');u.search=new URLSearchParams({api:'1',...params});window.open(u.href,'_blank','noopener,noreferrer')}
+el('route').onsubmit=e=>{e.preventDefault();if(!dest.value.trim()){msg.textContent='請輸入目的地。';return}let p={destination:dest.value.trim(),travelmode:el('mode').value,dir_action:'navigate'};if(originBox.value.trim())p.origin=originBox.value.trim();maps('dir',p)};
+function nearby(q){let start=originBox.value.trim();if(q.trim())maps('search',{query:q.trim()+(start?' near '+start:'')})}
+el('search').onsubmit=e=>{e.preventDefault();nearby(el('keyword').value)};
+for(const [icon,x] of [['🍜','美食'],['☕','咖啡廳'],['🏓','桌球館'],['⛽','加油站'],['🅿️','停車場'],['🌅','景點']]){let b=button(x,()=>nearby(x)),i=document.createElement('i');i.textContent=icon;b.prepend(i);el('tiles').append(b)}
+const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Voice)el('mic').hidden=true;
+else el('mic').onclick=()=>{try{const v=new Voice();v.lang='zh-TW';v.onresult=e=>choose(e.results[0][0].transcript);v.onerror=()=>msg.textContent='無法辨識，請直接輸入地點。';v.onend=()=>{el('mic').disabled=false;el('mic').textContent='語音'};v.start();el('mic').disabled=true;el('mic').textContent='聆聽中'}catch{msg.textContent='此裝置無法使用語音。'}};
+const player=el('player'),songs=el('songs');let track=0,url;
+function play(){if(url)URL.revokeObjectURL(url);let f=songs.files[track];if(!f)return;el('track').textContent=f.name;player.src=url=URL.createObjectURL(f);player.play().catch(()=>el('track').textContent='請按播放或選擇其他音檔。')}
+songs.onchange=()=>{track=0;play()};player.onended=()=>{track=(track+1)%songs.files.length;play()};
+</script>
+</html>
