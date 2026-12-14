@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>心流智慧導航｜HeartFlow Navigator</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#142845,transparent 60%),#060d19;color:#eff6ff;font:16px/1.6 system-ui,sans-serif;min-height:100vh}main{width:min(980px,93%);margin:auto;padding:24px 0}header,.row,.title{display:flex;align-items:center;gap:10px}header,.title{justify-content:space-between}header{margin-bottom:22px}b{letter-spacing:2px;font-size:15px}b span,em{color:#58efce;font-style:normal}small,p,footer{color:#a5b9d3;font-size:14px}button,input,select{font:inherit;color:inherit;background:#14243b;border:1px solid #314660;border-radius:13px;padding:10px 14px;min-height:46px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#58efce;background:#20354f}button:disabled{opacity:.65}input{width:100%;background:#081424}input::placeholder{color:#869eb9}input:focus{outline:2px solid #58efce}button{white-space:nowrap}.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#142d53,#10304a);padding:30px;border:1px solid #315377}.hero svg{position:absolute;right:0;top:0;height:100%;width:62%;mask-image:linear-gradient(90deg,transparent,#000 42%)}.hero div{position:relative;pointer-events:none}.hero small{color:#74f4d4;font-size:12px;letter-spacing:3px}h1{margin:6px 0;font-size:clamp(28px,4vw,42px);letter-spacing:2px}h2{font-size:18px;margin:0}p{margin:6px 0 0}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}section{border:1px solid #223750;border-radius:20px;background:#0c192be8;padding:22px}label{display:block;color:#b2c7e0;font-size:14px;margin:15px 0 6px}.row>*:first-child{flex:1}.hot,.hot:hover{background:#57efcc;color:#052c31;font-weight:bold;border:0}.hot:hover{background:#91ffe4}.go{width:100%;margin-top:18px;font-size:18px;padding:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tiles button{padding:11px 3px;font-size:15px}.tiles i{display:block;font-style:normal;font-size:22px}.link{color:#65ebd4;border:none;padding:0 3px;background:none;font-size:14px}.saved{margin-top:16px}.saved .row{margin-top:8px}.saved .row button:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}footer{padding:16px 4px;font-size:13px}#status{overflow-wrap:anywhere}#msg{color:#ffe498}.chip{border-radius:40px;font-size:14px}#mic{font-size:14px}details{margin-top:10px}summary{cursor:pointer;color:#aad8f4}audio{width:100%;margin-top:8px}input[type=file]{font-size:14px;margin-top:8px}#clear[hidden]{display:none}
-@media(max-width:730px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding-top:14px}.hero{padding:20px 15px}.hero svg{width:60%;opacity:.75}.hero small{letter-spacing:1px}.hero p{max-width:60%}header{margin-bottom:12px}b{font-size:13px}.row{gap:6px}button,select{padding:10px}#mic{padding:8px}h2{font-size:17px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#142845,transparent 60%),#060d19;color:#eff6ff;font:16px/1.6 system-ui,sans-serif;min-height:100vh}main{width:min(980px,93%);margin:auto;padding:24px 0}header,.row,.title{display:flex;align-items:center;gap:10px}header,.title{justify-content:space-between}header{margin-bottom:22px}b{letter-spacing:2px;font-size:15px}b span,em{color:#58efce;font-style:normal}small,p,footer{color:#a5b9d3;font-size:14px}button,input,select{font:inherit;color:inherit;background:#14243b;border:1px solid #314660;border-radius:13px;padding:10px 14px;min-height:46px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#58efce;background:#20354f}button:disabled{opacity:.65}input{width:100%;background:#081424}input::placeholder{color:#869eb9}input:focus{outline:2px solid #58efce}button{white-space:nowrap}h2{font-size:18px;margin:0}p{margin:6px 0 0}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}section{border:1px solid #223750;border-radius:20px;background:#0c192be8;padding:22px}label{display:block;color:#b2c7e0;font-size:14px;margin:15px 0 6px}.row>*:first-child{flex:1}.hot,.hot:hover{background:#57efcc;color:#052c31;font-weight:bold;border:0}.hot:hover{background:#91ffe4}.go{width:100%;margin-top:18px;font-size:18px;padding:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tiles button{padding:11px 3px;font-size:15px}.tiles i{display:block;font-style:normal;font-size:22px}.link{color:#65ebd4;border:none;padding:0 3px;background:none;font-size:14px}.saved{margin-top:16px}.saved .row{margin-top:8px}.saved .row button:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}footer{padding:16px 4px;font-size:13px}#status{overflow-wrap:anywhere}#msg{color:#ffe498}.chip{border-radius:40px;font-size:14px}#mic{font-size:14px}details{margin-top:10px}summary{cursor:pointer;color:#aad8f4}audio{width:100%;margin-top:8px}input[type=file]{font-size:14px;margin-top:8px}#clear[hidden]{display:none}
+@media(max-width:730px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding-top:14px}header{margin-bottom:12px}b{font-size:13px}.row{gap:6px}button,select{padding:10px}#mic{padding:8px}h2{font-size:17px}}
 .traffic{margin-top:16px;background:linear-gradient(125deg,#10243a,#0b1729)}
 .traffic em{font-size:11px;letter-spacing:1.5px}
 .traffic a{color:#7ce5dc}
@@ -25,22 +25,33 @@
 .speed .jam{color:#ff928f}.speed .slow{color:#ffca7e}
 textarea{width:100%;background:#081424;color:white;border:1px solid #314660;min-height:85px;border-radius:10px;margin:8px 0}
 @media(max-width:480px){.zones>*{flex:1 1 44%;font-size:14px;padding:10px 6px}.speed{font-size:14px;gap:7px}.speed button{font-size:13px;padding:6px}.speed strong{font-size:16px}}
+#mapPanel{padding:16px;background:linear-gradient(130deg,#122944,#0c192b);border-color:#284b69}
+#mapPanel h1{font-size:clamp(20px,3vw,27px);letter-spacing:1px;margin:0}
+#mapPanel button,#preview{font-size:14px;min-height:40px;padding:7px 12px}
+#presets,.mapFoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#presets{margin:12px 0}
+#presets button[aria-pressed=true],#expandMap[aria-pressed=true]{background:#57efcc;color:#052c31;border-color:#57efcc;font-weight:700}
+#mapFrame{display:block;border:0;border-radius:14px;width:100%;height:clamp(295px,43vh,490px);background:#102137}
+#mapPanel.large #mapFrame{height:72vh;height:72dvh}
+.mapFoot{margin-top:10px}#mapLabel{flex:1;min-width:0;overflow-wrap:anywhere;color:#baddff;font-size:15px}
+#mapPanel p{font-size:13px}#preview{color:#70e5cb;border-color:#346466}
+@media(max-width:600px){#mapPanel{padding:11px}#mapPanel button{padding:7px 9px}#presets{gap:5px}#presets button{flex:auto}#mapFrame{height:clamp(260px,38vh,380px)}#mapLabel{flex-basis:100%}.mapFoot{justify-content:space-between}#mapPanel h1{letter-spacing:0}}
 </style>
 <main>
 <header><b><span>◢</span> HEARTFLOW</b><a href="#traffic" style="color:#7ce5dc;font-size:14px">看車流</a><button id="loc" class="chip">◎ 定位</button></header>
-<div class="hero">
-<svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><pattern id="roads" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0H90V70H0V0M0 35H90M39 0V35M66 35V70" fill="none" stroke="#355b77" stroke-width="2"/></pattern><pattern id="stars" width="109" height="83" patternUnits="userSpaceOnUse"><circle cx="7" cy="20" r="1" fill="white"/><circle cx="45" cy="68" r="1.4" fill="#8ddaff"/></pattern></defs>
-<path fill="#0a4761" d="M0 0H520V190H0Z"/><path fill="#152e50" d="M0 0H520V80L460 108L453 94L360 137L367 153L285 190H0Z"/><path fill="url(#roads)" d="M0 0H520V80L460 108L453 94L360 137L367 153L285 190H0Z"/><path fill="url(#stars)" d="M0 0H520V190H0Z"/>
-<path d="M404 190L520 138" stroke="#27728a" stroke-width="30"/><path d="M210 139L285 105L299 135L374 101L358 67L424 38" stroke="#58efce" fill="none" stroke-width="5" stroke-linejoin="round"/><circle cx="210" cy="139" r="23" fill="#58efce" opacity=".2"/><circle cx="210" cy="139" r="9" stroke="white" stroke-width="3" fill="#18b8a8"/><circle cx="424" cy="38" r="12" stroke="#fff" stroke-width="4" fill="#ff806d"/>
-</svg>
-<div><small>HEARTFLOW / NAVIGATOR 2.0</small><h1>心流智慧導航</h1><p>選個目的地，交給 Google 地圖帶路。</p></div></div>
+<section id="mapPanel">
+<div class="title"><h1>心流智慧導航</h1><button id="expandMap" aria-pressed="false">⛶ 放大地圖</button></div>
+<div id="presets" aria-label="地圖區域"></div>
+<iframe id="mapFrame" title="Google 地圖：鹽埕" src="https://www.google.com/maps?q=22.625%2C120.285&amp;z=15&amp;hl=zh-TW&amp;output=embed" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="mapFoot"><span id="mapLabel" role="status">選定位置 · 鹽埕</span><button id="showLocation">◎ 在圖上定位</button><button id="mapExternal" class="link">開啟 Google 地圖 ↗</button></div>
+<p>可拖曳、縮放地圖。按「在圖上定位」會將座標送至 Google。即時車流與逐向導航另開 Google 地圖。</p>
+</section>
 <div class="grid">
 <section><div class="title"><h2>規劃路線</h2><button class="link" id="clear" hidden>清除定位</button></div>
 <form id="route">
 <label for="origin">起點</label><input id="origin" placeholder="由 Google 地圖判斷目前位置" maxlength="200">
 <p id="status" role="status">也可手動輸入地址或地標。</p>
-<label for="dest">目的地</label><div class="row"><input id="dest" required placeholder="例：駁二藝術特區" maxlength="200"><button type="button" id="mic">語音</button></div>
+<label for="dest">目的地</label><div class="row"><input id="dest" required placeholder="例：駁二藝術特區" maxlength="200"><button type="button" id="mic">語音</button></div><button type="button" id="preview" style="margin-top:8px;width:100%">在首頁地圖預覽目的地 ↑</button>
 <label for="mode">交通方式</label><div class="row"><select id="mode"><option value="two-wheeler">機車</option><option value="driving">汽車</option><option value="walking">步行</option><option value="transit">大眾運輸</option><option value="bicycling">自行車</option></select><button type="button" id="save">☆ 收藏</button></div>
 <button class="hot go">開啟 Google 地圖導航　↗</button><p id="msg" role="status"></p>
 </form></section>
@@ -92,9 +103,9 @@ el('random').onclick=()=>{const pool=(places.length?places:['高雄駁二藝術�
 function reset(){request++;el('loc').disabled=false;last='';locationChanged();el('clear').hidden=true;statusBox.textContent=originBox.value?'以手動輸入的起點為準。':'由 Google 地圖判斷目前位置。'}
 originBox.oninput=reset;el('clear').onclick=()=>{originBox.value='';reset()};
 el('loc').onclick=()=>{
- if(!navigator.geolocation){notice.textContent='請直接選擇地區。';statusBox.textContent='此環境無法定位，請手動輸入起點。';return}
+ if(!navigator.geolocation){locateOnMap=false;mapLabel.textContent='無法定位，請選擇區域。';notice.textContent='請直接選擇地區。';statusBox.textContent='此環境無法定位，請手動輸入起點。';return}
  const id=++request;el('loc').disabled=true;statusBox.textContent='正在取得位置…';
- navigator.geolocation.getCurrentPosition(({coords:c})=>{if(id!==request)return;el('loc').disabled=false;last=c.latitude.toFixed(6)+','+c.longitude.toFixed(6);originBox.value=last;locationChanged();el('clear').hidden=false;statusBox.textContent='已定位，誤差約 '+Math.round(c.accuracy)+' 公尺。移動後請重新定位。'},err=>{if(id!==request)return;el('loc').disabled=false;notice.textContent='無法取得新位置，可選上方地區查看。';statusBox.textContent=(err.code===1?'未允許定位。':'定位失敗。')+'可手動輸入或留白。'},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{if(id!==request)return;el('loc').disabled=false;last=c.latitude.toFixed(6)+','+c.longitude.toFixed(6);originBox.value=last;locationChanged();el('clear').hidden=false;statusBox.textContent='已定位，誤差約 '+Math.round(c.accuracy)+' 公尺。移動後請重新定位。'},err=>{if(id!==request)return;el('loc').disabled=false;if(locateOnMap)mapLabel.textContent='定位未成功，可選擇區域或輸入目的地。';locateOnMap=false;notice.textContent='無法取得新位置，可選上方地區查看。';statusBox.textContent=(err.code===1?'未允許定位。':'定位失敗。')+'可手動輸入或留白。'},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
 function maps(kind,params){let u=new URL('https://www.google.com/maps/'+kind+(kind==='@'?'':'/'));u.search=new URLSearchParams({api:'1',...params});window.open(u.href,'_blank','noopener,noreferrer')}
 el('route').onsubmit=e=>{e.preventDefault();if(!dest.value.trim()){msg.textContent='請輸入目的地。';return}let p={destination:dest.value.trim(),travelmode:el('mode').value,dir_action:'navigate'};if(originBox.value.trim())p.origin=originBox.value.trim();maps('dir',p)};
 function nearby(q){let start=originBox.value.trim();if(q.trim())maps('search',{query:q.trim()+(start?' near '+start:'')})}
@@ -114,7 +125,41 @@ el('nearMap').onclick=()=>{
  notice.textContent='請允許定位。取得座標後再按「查看定位車流」。';
  el('loc').click()
 };
+const panel=el('mapPanel'),frame=el('mapFrame'),mapLabel=el('mapLabel');
+let view={q:'22.625,120.285',label:'鹽埕',zoom:15,personal:false},locateOnMap=false;
+function showMap(q,label,zoom=15,personal=false,scroll=false){
+ view={q,label,zoom,personal};
+ const u=new URL('https://www.google.com/maps');
+ u.search=new URLSearchParams({q,z:zoom,hl:'zh-TW',output:'embed'});
+ frame.title='Google 地圖：'+label;frame.src=u.href;
+ mapLabel.textContent='選定位置 · '+label;
+ for(const b of el('presets').children)b.setAttribute('aria-pressed',String(b.textContent===label));
+ if(scroll)panel.scrollIntoView({block:'start'})
+}
+for(const b of document.querySelectorAll('[data-zone]')){
+ const name=b.textContent.replace('周邊','');
+ const choice=button(name,()=>showMap(b.dataset.zone,name,b.dataset.zoom||15));
+ choice.setAttribute('aria-pressed',String(name==='鹽埕'));el('presets').append(choice)
+}
+el('expandMap').onclick=()=>{
+ const large=panel.classList.toggle('large');
+ el('expandMap').textContent=large?'縮回地圖':'⛶ 放大地圖';
+ el('expandMap').setAttribute('aria-pressed',String(large));panel.scrollIntoView({block:'start'})
+};
+el('mapExternal').onclick=()=>maps('search',{query:view.q});
+el('preview').onclick=()=>{
+ const q=dest.value.trim();
+ if(!q){msg.textContent='請先輸入目的地。';dest.focus();return}
+ msg.textContent='';showMap(q,q,16,false,true)
+};
+el('showLocation').onclick=()=>{
+ if(last){showMap(last,'我的位置',16,true);return}
+ locateOnMap=true;mapLabel.textContent='正在定位…';el('loc').click()
+};
 function locationChanged(){
+ if(locateOnMap&&last)showMap(last,'我的位置',16,true);
+ else if(!last&&(view.personal||locateOnMap))showMap('22.625,120.285','鹽埕');
+ locateOnMap=false;
  el('nearMap').textContent=last?'◎ 查看定位車流':'◎ 定位看附近';
  notice.textContent=last?'已取得位置，點選「查看定位車流」開啟地圖。':'';
  if(snapshot)showSpeeds()
