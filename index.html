@@ -6,16 +6,35 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#142845,transparent 60%),#060d19;color:#eff6ff;font:16px/1.6 system-ui,sans-serif;min-height:100vh}main{width:min(980px,93%);margin:auto;padding:24px 0}header,.row,.title{display:flex;align-items:center;gap:10px}header,.title{justify-content:space-between}header{margin-bottom:22px}b{letter-spacing:2px;font-size:15px}b span,em{color:#58efce;font-style:normal}small,p,footer{color:#a5b9d3;font-size:14px}button,input,select{font:inherit;color:inherit;background:#14243b;border:1px solid #314660;border-radius:13px;padding:10px 14px;min-height:46px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#58efce;background:#20354f}button:disabled{opacity:.65}input{width:100%;background:#081424}input::placeholder{color:#869eb9}input:focus{outline:2px solid #58efce}button{white-space:nowrap}.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#142d53,#10304a);padding:30px;border:1px solid #315377}.hero svg{position:absolute;right:0;top:0;height:100%;width:62%;mask-image:linear-gradient(90deg,transparent,#000 42%)}.hero div{position:relative;pointer-events:none}.hero small{color:#74f4d4;font-size:12px;letter-spacing:3px}h1{margin:6px 0;font-size:clamp(28px,4vw,42px);letter-spacing:2px}h2{font-size:18px;margin:0}p{margin:6px 0 0}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}section{border:1px solid #223750;border-radius:20px;background:#0c192be8;padding:22px}label{display:block;color:#b2c7e0;font-size:14px;margin:15px 0 6px}.row>*:first-child{flex:1}.hot,.hot:hover{background:#57efcc;color:#052c31;font-weight:bold;border:0}.hot:hover{background:#91ffe4}.go{width:100%;margin-top:18px;font-size:18px;padding:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tiles button{padding:11px 3px;font-size:15px}.tiles i{display:block;font-style:normal;font-size:22px}.link{color:#65ebd4;border:none;padding:0 3px;background:none;font-size:14px}.saved{margin-top:16px}.saved .row{margin-top:8px}.saved .row button:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}footer{padding:16px 4px;font-size:13px}#status{overflow-wrap:anywhere}#msg{color:#ffe498}.chip{border-radius:40px;font-size:14px}#mic{font-size:14px}details{margin-top:10px}summary{cursor:pointer;color:#aad8f4}audio{width:100%;margin-top:8px}input[type=file]{font-size:14px;margin-top:8px}#clear[hidden]{display:none}
 @media(max-width:730px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding-top:14px}.hero{padding:20px 15px}.hero svg{width:60%;opacity:.75}.hero small{letter-spacing:1px}.hero p{max-width:60%}header{margin-bottom:12px}b{font-size:13px}.row{gap:6px}button,select{padding:10px}#mic{padding:8px}h2{font-size:17px}}
+.traffic{margin-top:16px;background:linear-gradient(125deg,#10243a,#0b1729)}
+.traffic em{font-size:11px;letter-spacing:1.5px}
+.traffic a{color:#7ce5dc}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.zones>*{flex:auto;text-align:center}
+.traffic hr{border:0;border-top:1px solid #2c415e;margin:22px 0}
+.fileLink{position:relative;overflow:hidden;border:1px solid #407777;border-radius:12px;padding:10px;background:#11373f;font-size:16px;color:#7ce5dc;margin:0;cursor:pointer}
+.fileLink input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.fileLink:focus-within{outline:2px solid white}
+#report,#mapNotice{color:#9eebd8;font-size:15px;margin-top:12px}
+#report.warn,#mapNotice{color:#ffd195}
+#speedList{max-height:420px;overflow:auto}
+.speed{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #294058}
+.speed div{flex:1;min-width:0}
+.speed small{display:block;font-size:13px}
+.speed strong{font-size:18px;color:#c0daec}
+.speed .jam{color:#ff928f}.speed .slow{color:#ffca7e}
+textarea{width:100%;background:#081424;color:white;border:1px solid #314660;min-height:85px;border-radius:10px;margin:8px 0}
+@media(max-width:480px){.zones>*{flex:1 1 44%;font-size:14px;padding:10px 6px}.speed{font-size:14px;gap:7px}.speed button{font-size:13px;padding:6px}.speed strong{font-size:16px}}
 </style>
 <main>
-<header><b><span>◢</span> HEARTFLOW</b><button id="loc" class="chip">◎ 取得定位</button></header>
+<header><b><span>◢</span> HEARTFLOW</b><a href="#traffic" style="color:#7ce5dc;font-size:14px">看車流</a><button id="loc" class="chip">◎ 定位</button></header>
 <div class="hero">
 <svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><pattern id="roads" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0H90V70H0V0M0 35H90M39 0V35M66 35V70" fill="none" stroke="#355b77" stroke-width="2"/></pattern><pattern id="stars" width="109" height="83" patternUnits="userSpaceOnUse"><circle cx="7" cy="20" r="1" fill="white"/><circle cx="45" cy="68" r="1.4" fill="#8ddaff"/></pattern></defs>
 <path fill="#0a4761" d="M0 0H520V190H0Z"/><path fill="#152e50" d="M0 0H520V80L460 108L453 94L360 137L367 153L285 190H0Z"/><path fill="url(#roads)" d="M0 0H520V80L460 108L453 94L360 137L367 153L285 190H0Z"/><path fill="url(#stars)" d="M0 0H520V190H0Z"/>
 <path d="M404 190L520 138" stroke="#27728a" stroke-width="30"/><path d="M210 139L285 105L299 135L374 101L358 67L424 38" stroke="#58efce" fill="none" stroke-width="5" stroke-linejoin="round"/><circle cx="210" cy="139" r="23" fill="#58efce" opacity=".2"/><circle cx="210" cy="139" r="9" stroke="white" stroke-width="3" fill="#18b8a8"/><circle cx="424" cy="38" r="12" stroke="#fff" stroke-width="4" fill="#ff806d"/>
 </svg>
-<div><small>HEARTFLOW / NAVIGATOR</small><h1>心流智慧導航</h1><p>選個目的地，交給 Google 地圖帶路。</p></div></div>
+<div><small>HEARTFLOW / NAVIGATOR 2.0</small><h1>心流智慧導航</h1><p>選個目的地，交給 Google 地圖帶路。</p></div></div>
 <div class="grid">
 <section><div class="title"><h2>規劃路線</h2><button class="link" id="clear" hidden>清除定位</button></div>
 <form id="route">
@@ -29,6 +48,30 @@
 <div class="tiles" id="tiles"></div>
 <form class="row" id="search"><input aria-label="搜尋類別" id="keyword" placeholder="自訂類別，如牛排館" required maxlength="120"><button>搜尋 ↗</button></form>
 <p>依起點搜尋，留白時由地圖判斷位置。隨機選站會從收藏或高雄景點中挑選。</p></section></div>
+<section class="traffic" id="traffic">
+<div class="title"><h2>即時車流圖</h2><em>GOOGLE MAPS</em></div>
+<p>用 Google 地圖看市區與港區車流。紅色愈深，行車愈慢。</p>
+<div class="zones">
+<button class="hot" id="nearMap">◎ 定位看附近</button><button data-zone="22.625,120.285">鹽埕</button><button data-zone="22.590,120.296">旗津</button><button data-zone="22.573,120.313">過港隧道周邊</button><button data-zone="22.588,120.328">高港高架周邊</button><button data-zone="22.63,120.31" data-zoom="12">高雄全區</button>
+</div>
+<div role="status" id="mapNotice"></div>
+<hr>
+<div class="title"><h2>路段車速排行</h2><small>手動更新</small></div>
+<p>國道及部分聯外道路，含高港高架。一般市區道路請看上方車流圖。</p>
+<div class="zones"><a class="fileLink" target="_blank" rel="noopener noreferrer" href="https://tisvcloud.freeway.gov.tw/history/motc20/LiveTraffic.xml">① 開啟官方 XML ↗</a><label class="fileLink" for="uploadSpeed">② 匯入檔案<input id="uploadSpeed" type="file" accept=".xml,.txt,text/xml,application/xml"></label></div>
+<details><summary>手機沒有下載檔案？可貼上 XML</summary><p>將官方原始 XML 完整複製到下方，包含 LiveTrafficList 標籤。檔案只在本機解析，不會上傳。</p><textarea aria-label="原始 XML" id="xmlText" placeholder="貼上 LiveTraffic.xml 內容"></textarea><button id="readText">分析路況</button></details>
+<p>若開啟後只看到文字，請用瀏覽器另存檔案。每次查看最新車速請重新下載並匯入。</p>
+<div id="report" role="status">尚未匯入路況</div>
+<div id="analysis" hidden>
+<div class="zones"><select aria-label="路段範圍" id="area"><option value="port">港區通勤</option><option value="near">定位附近 5 公里</option><option value="all">全台路段</option></select>
+<select aria-label="車速篩選" id="limit"><option value="999">全部車速</option><option value="60">低於 60 km/h</option><option value="40">低於 40 km/h</option></select>
+<button id="discard">清除</button></div>
+<input type="search" id="filterRoad" placeholder="查路名或交流道，例如五甲" aria-label="搜尋路段">
+<p id="summary"></p><div id="speedList"></div>
+<p>依車速由慢到快排序。本站以低於 40 km/h 標記疑似壅塞，40 至未滿 60 標記偏慢，非官方分級。里程為到路段的概略直線距離，非行駛距離。缺少線形的路段不列入附近篩選，請改用港區或全台。</p>
+</div>
+<details><summary>資料來源與涵蓋範圍</summary><p>交通部高速公路局 · <a href="https://data.gov.tw/dataset/37658" target="_blank" rel="noopener">即時路況</a>、<a href="https://tisvcloud.freeway.gov.tw/history/motc20/Section.xml">路段名稱</a>及<a href="https://tisvcloud.freeway.gov.tw/history/motc20/SectionShape.xml">線形</a>（本站簡化，2026-12-14）。依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款 1.0</a>使用。高港高架未附線形，港區模式依路名列出，並包含國道一號高雄至高雄端周邊路段。資料僅供路況參考，請依交通方式及實際標誌選路。</p></details>
+</section>
 <section class="saved"><div class="title"><h2>我的收藏</h2><small>僅存於此瀏覽器</small></div><div id="list"></div></section>
 <footer>定位僅取得一次。開啟地圖時，起點與查詢內容會送往 Google。機車模式依地區及裝置支援，出發前請確認路線。語音辨識可能由瀏覽器的線上服務處理。
 <details><summary>旅途音樂 · 選取裝置上的歌曲</summary><input type="file" id="songs" accept="audio/*" multiple aria-label="選取歌曲"><p id="track"></p><audio controls id="player"></audio></details></footer>
@@ -46,13 +89,13 @@ render();
 el('save').onclick=()=>{const x=dest.value.trim();if(!x){dest.focus();msg.textContent='請先輸入目的地。';return}if(places.includes(x))msg.textContent='這個地點已收藏。';else if(persist([x,...places]))msg.textContent='已加入收藏。'};
 dest.oninput=()=>msg.textContent='';
 el('random').onclick=()=>{const pool=(places.length?places:['高雄駁二藝術特區','高雄壽山動物園','高雄市立美術館','高雄旗津彩虹教堂','高雄衛武營國家藝術文化中心']).filter(x=>x!==dest.value);choose(pool[Math.floor(Math.random()*pool.length)]||places[0])};
-function reset(){request++;el('loc').disabled=false;last='';el('clear').hidden=true;statusBox.textContent=originBox.value?'以手動輸入的起點為準。':'由 Google 地圖判斷目前位置。'}
+function reset(){request++;el('loc').disabled=false;last='';locationChanged();el('clear').hidden=true;statusBox.textContent=originBox.value?'以手動輸入的起點為準。':'由 Google 地圖判斷目前位置。'}
 originBox.oninput=reset;el('clear').onclick=()=>{originBox.value='';reset()};
 el('loc').onclick=()=>{
- if(!navigator.geolocation){statusBox.textContent='此環境無法定位，請手動輸入起點。';return}
+ if(!navigator.geolocation){notice.textContent='請直接選擇地區。';statusBox.textContent='此環境無法定位，請手動輸入起點。';return}
  const id=++request;el('loc').disabled=true;statusBox.textContent='正在取得位置…';
- navigator.geolocation.getCurrentPosition(({coords:c})=>{if(id!==request)return;el('loc').disabled=false;last=c.latitude.toFixed(6)+','+c.longitude.toFixed(6);originBox.value=last;el('clear').hidden=false;statusBox.textContent='已定位，誤差約 '+Math.round(c.accuracy)+' 公尺。移動後請重新定位。'},err=>{if(id!==request)return;el('loc').disabled=false;statusBox.textContent=(err.code===1?'未允許定位。':'定位失敗。')+'可手動輸入或留白。'},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
-function maps(kind,params){let u=new URL('https://www.google.com/maps/'+kind+'/');u.search=new URLSearchParams({api:'1',...params});window.open(u.href,'_blank','noopener,noreferrer')}
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{if(id!==request)return;el('loc').disabled=false;last=c.latitude.toFixed(6)+','+c.longitude.toFixed(6);originBox.value=last;locationChanged();el('clear').hidden=false;statusBox.textContent='已定位，誤差約 '+Math.round(c.accuracy)+' 公尺。移動後請重新定位。'},err=>{if(id!==request)return;el('loc').disabled=false;notice.textContent='無法取得新位置，可選上方地區查看。';statusBox.textContent=(err.code===1?'未允許定位。':'定位失敗。')+'可手動輸入或留白。'},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
+function maps(kind,params){let u=new URL('https://www.google.com/maps/'+kind+(kind==='@'?'':'/'));u.search=new URLSearchParams({api:'1',...params});window.open(u.href,'_blank','noopener,noreferrer')}
 el('route').onsubmit=e=>{e.preventDefault();if(!dest.value.trim()){msg.textContent='請輸入目的地。';return}let p={destination:dest.value.trim(),travelmode:el('mode').value,dir_action:'navigate'};if(originBox.value.trim())p.origin=originBox.value.trim();maps('dir',p)};
 function nearby(q){let start=originBox.value.trim();if(q.trim())maps('search',{query:q.trim()+(start?' near '+start:'')})}
 el('search').onsubmit=e=>{e.preventDefault();nearby(el('keyword').value)};
@@ -63,5 +106,94 @@ else el('mic').onclick=()=>{try{const v=new Voice();v.lang='zh-TW';v.onresult=e=
 const player=el('player'),songs=el('songs');let track=0,url;
 function play(){if(url)URL.revokeObjectURL(url);let f=songs.files[track];if(!f)return;el('track').textContent=f.name;player.src=url=URL.createObjectURL(f);player.play().catch(()=>el('track').textContent='請按播放或選擇其他音檔。')}
 songs.onchange=()=>{track=0;play()};player.onended=()=>{track=(track+1)%songs.files.length;play()};
+const report=el('report'),area=el('area'),notice=el('mapNotice');
+function trafficMap(center,zoom=15){maps('@',{map_action:'map',center,zoom,layer:'traffic'})}
+for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>trafficMap(b.dataset.zone,b.dataset.zoom||15);
+el('nearMap').onclick=()=>{
+ if(last){trafficMap(last);return}
+ notice.textContent='請允許定位。取得座標後再按「查看定位車流」。';
+ el('loc').click()
+};
+function locationChanged(){
+ el('nearMap').textContent=last?'◎ 查看定位車流':'◎ 定位看附近';
+ notice.textContent=last?'已取得位置，點選「查看定位車流」開啟地圖。':'';
+ if(snapshot)showSpeeds()
+}
+let snapshot=null,serial=0,roadIndex;
+function distance(point,line){
+ let best=Infinity,center;
+ const scale=111.32*Math.cos(point[0]*Math.PI/180);
+ for(let i=1;i<line.length;i++){
+  const a=line[i-1],b=line[i],x=(a[1]-point[1])*scale,y=(a[0]-point[0])*111.2;
+  const u=(b[1]-a[1])*scale,v=(b[0]-a[0])*111.2;
+  const t=Math.min(1,Math.max(0,-(x*u+y*v)/(u*u+v*v||1)));
+  const d=Math.hypot(x+t*u,y+t*v);
+  if(d<best){best=d;center=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]}
+ }
+ return {km:best,center}
+}
+const getText=(node,key)=>node.getElementsByTagNameNS('*',key)[0]?.textContent.trim()||'';
+function parseTraffic(xml,roads){
+ if(xml.length>4000000||/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('請選擇官方 XML（4 MB 內）。');
+ const doc=new DOMParser().parseFromString(xml.trim(),'application/xml');
+ if(doc.documentElement.localName!=='LiveTrafficList'||getText(doc,'AuthorityCode')!=='NFB')throw Error('請使用高速公路局 LiveTraffic.xml 原始檔。');
+ const data=new Map(),entries=doc.getElementsByTagNameNS('*','LiveTraffic');
+ for(const item of entries){
+  const id=getText(item,'SectionID'),value=getText(item,'TravelSpeed');
+  const stamp=Date.parse(getText(item,'DataCollectTime')||getText(doc,'UpdateTime'));
+  if(!/^\d+$/.test(id)||!Object.hasOwn(roads,id)||!/^\d+(\.\d+)?$/.test(value)||+value>180||!Number.isFinite(stamp)||stamp>Date.now()+120000)continue;
+  const [name,dir,line]=roads[id];
+  if(!data.has(id)||data.get(id).stamp<stamp)data.set(id,{name,dir,line,speed:+value,stamp})
+ }
+ if(!data.size)throw Error('沒有可比對的有效車速與時間，請確認檔案和裝置時間。');
+ return {rows:[...data.values()].sort((a,b)=>a.speed-b.speed),skipped:entries.length-data.size}
+}
+const clock=t=>new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+function updateAge(){
+ if(!snapshot)return;
+ const times=snapshot.rows.map(r=>r.stamp),first=Math.min(...times),end=Math.max(...times);
+ const stale=Date.now()-first>600000;
+ report.className=stale?'warn':'';
+ report.textContent=(stale?'歷史資料 · 含超過 10 分鐘的紀錄，請重新匯入':'手動快照 · 不會自動更新')+' ｜ '+clock(first)+(first===end?'':' 至 '+clock(end))+'（台灣時間）'+(snapshot.skipped?' · 已略過 '+snapshot.skipped+' 筆無效、重複或未對應紀錄':'')
+}
+function showSpeeds(){
+ if(!snapshot)return;
+ updateAge();
+ const list=el('speedList'),summary=el('summary'),near=area.value==='near';
+ list.replaceChildren();list.scrollTop=0;
+ if(near&&!last){summary.textContent='請先按「定位看附近」取得 GPS 座標，或改用港區通勤。';return}
+ const q=el('filterRoad').value.trim(),max=Number(el('limit').value);
+ const rows=snapshot.rows.filter(r=>r.name.includes(q)&&r.speed<max&&
+ (area.value!=='port'||/高港高架|國道1號.*(高雄|五甲|瑞隆路|中山四路|漁港路)/.test(r.name)))
+ .map(r=>near?{...r,...distance(last.split(',').map(Number),r.line)}:r).filter(r=>!near||r.km<=5);
+ summary.textContent=rows.length?rows.length+' 個路段 · '+rows.filter(r=>r.speed<40).length+' 個疑似壅塞 · 慢到快':'沒有符合條件的紀錄，不代表道路順暢。';
+ const frag=document.createDocumentFragment();
+ for(const r of rows){
+  const row=document.createElement('div'),num=document.createElement('strong'),info=document.createElement('div'),sub=document.createElement('small');
+  row.className='speed';num.textContent=r.speed+' km/h';num.className=r.speed<40?'jam':r.speed<60?'slow':'';
+  info.textContent=r.name;sub.textContent=(r.speed<40?'疑似壅塞 · ':r.speed<60?'偏慢 · ':'')+clock(r.stamp)+(near?' · 約 '+r.km.toFixed(1)+' km':'');
+  info.append(sub);row.append(num,info);
+  const center=r.center||r.line[Math.floor(r.line.length/2)];
+  if(center)row.append(button('看車流',()=>trafficMap(center.join(','),14)));
+  else if(r.name.startsWith('高港高架'))row.append(button('看港區',()=>trafficMap('22.575,120.317',13)));
+  frag.append(row)
+ }
+ list.append(frag)
+}
+function discard(){serial++;snapshot=null;el('analysis').hidden=true;el('speedList').replaceChildren();el('uploadSpeed').value='';el('xmlText').value='';report.className='';report.textContent='尚未匯入路況'}
+async function analyze(input){
+ discard();const id=serial;report.textContent='正在本機分析路段…';
+ try{
+  if(input.size>4000000)throw Error('檔案超過 4 MB，請使用官方原始檔。');
+  const xml=typeof input==='string'?input:await input.text();
+  if(!roadIndex){const result=await fetch('./roads.json');if(!result.ok)throw Error('路段索引讀取失敗，請重新整理。');roadIndex=await result.json()}
+  if(id!==serial)return;
+  snapshot=parseTraffic(xml,roadIndex);el('filterRoad').value='';el('limit').value='999';el('analysis').hidden=false;showSpeeds()
+ }catch(e){if(id===serial){report.className='warn';report.textContent='匯入失敗 · '+e.message}}
+}
+el('uploadSpeed').onchange=e=>{if(e.target.files.length)analyze(e.target.files[0])};
+el('readText').onclick=()=>analyze(el('xmlText').value);
+el('discard').onclick=discard;area.onchange=el('limit').onchange=el('filterRoad').oninput=showSpeeds;
+setInterval(updateAge,30000);
 </script>
 </html>
