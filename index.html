@@ -36,15 +36,43 @@ textarea{width:100%;background:#081424;color:white;border:1px solid #314660;min-
 .mapFoot{margin-top:10px}#mapLabel{flex:1;min-width:0;overflow-wrap:anywhere;color:#baddff;font-size:15px}
 #mapPanel p{font-size:13px}#preview{color:#70e5cb;border-color:#346466}
 @media(max-width:600px){#mapPanel{padding:11px}#mapPanel button{padding:7px 9px}#presets{gap:5px}#presets button{flex:auto}#mapFrame{height:clamp(260px,38vh,380px)}#mapLabel{flex-basis:100%}.mapFoot{justify-content:space-between}#mapPanel h1{letter-spacing:0}}
+
+.switch{display:grid;grid-template-columns:repeat(3,1fr);background:#071526;border-radius:14px;padding:4px;gap:4px;margin-top:13px}
+#mapPanel .switch button{border-color:transparent;background:transparent;color:#bfd2ea;font-weight:600;font-size:16px}
+#mapPanel .switch button[aria-pressed=true]{color:#062735;background:#58efce}
+#presets button[aria-pressed=true]{color:#83f9e1;background:#163b49;border-color:#40bca6}
+#mapPanel .tiles{grid-template-columns:repeat(6,1fr);margin:0 0 9px}
+#mapPanel .tiles button{white-space:normal;padding:5px 2px}
+#mapPanel .tiles i{display:inline;font-size:17px;margin-right:5px}
+#mapPanel .tiles button[aria-pressed=true]{border-color:#64eacc;color:#74ffe4;background:#0b373c}
+#placesBox,#trafficBox{margin-bottom:12px}
+#mapPanel small{display:block;font-size:12px;margin-top:5px}
+#mapNotice:empty{display:none}
+#mapPanel.live #mapFrame{height:clamp(410px,55vh,610px)}
+#mapPanel.live.large #mapFrame{height:78dvh}
+.grid .saved{margin:0;min-width:0}
+@media(max-width:700px){#mapPanel .tiles{grid-template-columns:repeat(3,1fr);gap:5px}#mapPanel .switch button{font-size:14px;padding:6px 1px}#mapPanel .tiles i{font-size:15px;margin-right:3px}#mapPanel #presets{display:grid;grid-template-columns:repeat(6,1fr)}#presets button{grid-column:span 2}#presets button:nth-child(n+4){grid-column:span 3}}
 </style>
 <main>
-<header><b><span>◢</span> HEARTFLOW</b><a href="#traffic" style="color:#7ce5dc;font-size:14px">看車流</a><button id="loc" class="chip">◎ 定位</button></header>
+<header><b><span>◢</span> HEARTFLOW</b><a href="#traffic" style="color:#7ce5dc;font-size:14px">路段排行</a><button id="loc" class="chip">◎ 定位</button></header>
 <section id="mapPanel">
 <div class="title"><h1>心流智慧導航</h1><button id="expandMap" aria-pressed="false">⛶ 放大地圖</button></div>
+<div class="switch" role="group" aria-label="地圖模式">
+<button data-mode="map" aria-pressed="true">一般地圖</button>
+<button data-mode="places" aria-pressed="false">附近探索</button>
+<button data-mode="traffic" aria-pressed="false">即時車流</button>
+</div>
 <div id="presets" aria-label="地圖區域"></div>
+<div id="placesBox" hidden>
+<div class="tiles" id="tiles"></div>
+<form class="row" id="search"><input aria-label="搜尋類別" id="keyword" placeholder="例如牛排館、便利商店" required maxlength="120"><button class="hot">搜尋</button></form>
+</div>
+<div id="trafficBox" hidden><p>Waze 即時路況 · 標示依當地回報而定，沒有標示不代表道路順暢。</p></div>
 <iframe id="mapFrame" title="Google 地圖：鹽埕" src="https://www.google.com/maps?q=22.625%2C120.285&amp;z=15&amp;hl=zh-TW&amp;output=embed" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <div class="mapFoot"><span id="mapLabel" role="status">選定位置 · 鹽埕</span><button id="showLocation">◎ 在圖上定位</button><button id="mapExternal" class="link">開啟 Google 地圖 ↗</button></div>
-<p>可拖曳、縮放地圖。按「在圖上定位」會將座標送至 Google。即時車流與逐向導航另開 Google 地圖。</p>
+<div role="status" id="mapNotice"></div>
+<p id="hint">搜尋與車流依上方選定位置，拖曳地圖不會更改搜尋中心。</p>
+<small>使用「在圖上定位」後，切換模式會將該座標傳給所選服務（Google 或 Waze）。可用「清除定位」重設。</small>
 </section>
 <div class="grid">
 <section><div class="title"><h2>規劃路線</h2><button class="link" id="clear" hidden>清除定位</button></div>
@@ -55,18 +83,9 @@ textarea{width:100%;background:#081424;color:white;border:1px solid #314660;min-
 <label for="mode">交通方式</label><div class="row"><select id="mode"><option value="two-wheeler">機車</option><option value="driving">汽車</option><option value="walking">步行</option><option value="transit">大眾運輸</option><option value="bicycling">自行車</option></select><button type="button" id="save">☆ 收藏</button></div>
 <button class="hot go">開啟 Google 地圖導航　↗</button><p id="msg" role="status"></p>
 </form></section>
-<section><div class="title"><h2>附近探索</h2><button class="link" id="random">隨機選一站 ↻</button></div>
-<div class="tiles" id="tiles"></div>
-<form class="row" id="search"><input aria-label="搜尋類別" id="keyword" placeholder="自訂類別，如牛排館" required maxlength="120"><button>搜尋 ↗</button></form>
-<p>依起點搜尋，留白時由地圖判斷位置。隨機選站會從收藏或高雄景點中挑選。</p></section></div>
-<section class="traffic" id="traffic">
-<div class="title"><h2>即時車流圖</h2><em>GOOGLE MAPS</em></div>
-<p>用 Google 地圖看市區與港區車流。紅色愈深，行車愈慢。</p>
-<div class="zones">
-<button class="hot" id="nearMap">◎ 定位看附近</button><button data-zone="22.625,120.285">鹽埕</button><button data-zone="22.590,120.296">旗津</button><button data-zone="22.573,120.313">過港隧道周邊</button><button data-zone="22.588,120.328">高港高架周邊</button><button data-zone="22.63,120.31" data-zoom="12">高雄全區</button>
+<section class="saved"><div class="title"><h2>我的收藏</h2><button class="link" id="random">隨機選一站 ↻</button></div><p>收藏僅存於此瀏覽器，隨機選站會從收藏或高雄景點中挑選。</p><div id="list"></div></section>
 </div>
-<div role="status" id="mapNotice"></div>
-<hr>
+<section class="traffic" id="traffic">
 <div class="title"><h2>路段車速排行</h2><small>手動更新</small></div>
 <p>國道及部分聯外道路，含高港高架。一般市區道路請看上方車流圖。</p>
 <div class="zones"><a class="fileLink" target="_blank" rel="noopener noreferrer" href="https://tisvcloud.freeway.gov.tw/history/motc20/LiveTraffic.xml">① 開啟官方 XML ↗</a><label class="fileLink" for="uploadSpeed">② 匯入檔案<input id="uploadSpeed" type="file" accept=".xml,.txt,text/xml,application/xml"></label></div>
@@ -83,8 +102,7 @@ textarea{width:100%;background:#081424;color:white;border:1px solid #314660;min-
 </div>
 <details><summary>資料來源與涵蓋範圍</summary><p>交通部高速公路局 · <a href="https://data.gov.tw/dataset/37658" target="_blank" rel="noopener">即時路況</a>、<a href="https://tisvcloud.freeway.gov.tw/history/motc20/Section.xml">路段名稱</a>及<a href="https://tisvcloud.freeway.gov.tw/history/motc20/SectionShape.xml">線形</a>（本站簡化，2026-12-14）。依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款 1.0</a>使用。高港高架未附線形，港區模式依路名列出，並包含國道一號高雄至高雄端周邊路段。資料僅供路況參考，請依交通方式及實際標誌選路。</p></details>
 </section>
-<section class="saved"><div class="title"><h2>我的收藏</h2><small>僅存於此瀏覽器</small></div><div id="list"></div></section>
-<footer>定位僅取得一次。開啟地圖時，起點與查詢內容會送往 Google。機車模式依地區及裝置支援，出發前請確認路線。語音辨識可能由瀏覽器的線上服務處理。
+<footer>每次定位只取得一次座標。導航由 Google 地圖提供。機車模式依地區及裝置支援，出發前請確認路線。語音辨識可能由瀏覽器的線上服務處理。
 <details><summary>旅途音樂 · 選取裝置上的歌曲</summary><input type="file" id="songs" accept="audio/*" multiple aria-label="選取歌曲"><p id="track"></p><audio controls id="player"></audio></details></footer>
 </main>
 <script>
@@ -108,9 +126,12 @@ el('loc').onclick=()=>{
  navigator.geolocation.getCurrentPosition(({coords:c})=>{if(id!==request)return;el('loc').disabled=false;last=c.latitude.toFixed(6)+','+c.longitude.toFixed(6);originBox.value=last;locationChanged();el('clear').hidden=false;statusBox.textContent='已定位，誤差約 '+Math.round(c.accuracy)+' 公尺。移動後請重新定位。'},err=>{if(id!==request)return;el('loc').disabled=false;if(locateOnMap)mapLabel.textContent='定位未成功，可選擇區域或輸入目的地。';locateOnMap=false;notice.textContent='無法取得新位置，可選上方地區查看。';statusBox.textContent=(err.code===1?'未允許定位。':'定位失敗。')+'可手動輸入或留白。'},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
 function maps(kind,params){let u=new URL('https://www.google.com/maps/'+kind+(kind==='@'?'':'/'));u.search=new URLSearchParams({api:'1',...params});window.open(u.href,'_blank','noopener,noreferrer')}
 el('route').onsubmit=e=>{e.preventDefault();if(!dest.value.trim()){msg.textContent='請輸入目的地。';return}let p={destination:dest.value.trim(),travelmode:el('mode').value,dir_action:'navigate'};if(originBox.value.trim())p.origin=originBox.value.trim();maps('dir',p)};
-function nearby(q){let start=originBox.value.trim();if(q.trim())maps('search',{query:q.trim()+(start?' near '+start:'')})}
+function nearby(q){
+ const term=q.trim();if(!term)return;
+ placeTerm=term;el('keyword').value=term;setMode('places')
+}
 el('search').onsubmit=e=>{e.preventDefault();nearby(el('keyword').value)};
-for(const [icon,x] of [['🍜','美食'],['☕','咖啡廳'],['🏓','桌球館'],['⛽','加油站'],['🅿️','停車場'],['🌅','景點']]){let b=button(x,()=>nearby(x)),i=document.createElement('i');i.textContent=icon;b.prepend(i);el('tiles').append(b)}
+for(const [icon,x] of [['🍜','美食'],['☕','咖啡廳'],['🏓','桌球館'],['⛽','加油站'],['🅿️','停車場'],['🌅','景點']]){let b=button(x,()=>nearby(x)),i=document.createElement('i');i.textContent=icon;b.dataset.term=x;b.prepend(i);el('tiles').append(b)}
 const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!Voice)el('mic').hidden=true;
 else el('mic').onclick=()=>{try{const v=new Voice();v.lang='zh-TW';v.onresult=e=>choose(e.results[0][0].transcript);v.onerror=()=>msg.textContent='無法辨識，請直接輸入地點。';v.onend=()=>{el('mic').disabled=false;el('mic').textContent='語音'};v.start();el('mic').disabled=true;el('mic').textContent='聆聽中'}catch{msg.textContent='此裝置無法使用語音。'}};
@@ -118,35 +139,65 @@ const player=el('player'),songs=el('songs');let track=0,url;
 function play(){if(url)URL.revokeObjectURL(url);let f=songs.files[track];if(!f)return;el('track').textContent=f.name;player.src=url=URL.createObjectURL(f);player.play().catch(()=>el('track').textContent='請按播放或選擇其他音檔。')}
 songs.onchange=()=>{track=0;play()};player.onended=()=>{track=(track+1)%songs.files.length;play()};
 const report=el('report'),area=el('area'),notice=el('mapNotice');
-function trafficMap(center,zoom=15){maps('@',{map_action:'map',center,zoom,layer:'traffic'})}
-for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>trafficMap(b.dataset.zone,b.dataset.zoom||15);
-el('nearMap').onclick=()=>{
- if(last){trafficMap(last);return}
- notice.textContent='請允許定位。取得座標後再按「查看定位車流」。';
- el('loc').click()
-};
 const panel=el('mapPanel'),frame=el('mapFrame'),mapLabel=el('mapLabel');
-let view={q:'22.625,120.285',label:'鹽埕',zoom:15,personal:false},locateOnMap=false;
+const zones=[['鹽埕','22.625,120.285',15],['旗津','22.590,120.296',15],['過港隧道','22.573,120.313',15],['高港高架','22.588,120.328',15],['高雄全區','22.63,120.31',12]];
+let view={q:zones[0][1],label:zones[0][0],zoom:15,personal:false},locateOnMap=false;
+let modeName='map',placeTerm='美食',currentQuery=view.q,anchor=view;
+function isPoint(q){return /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(q)}
+function renderMap(){
+ const traffic=modeName==='traffic',places=modeName==='places';
+ el('placesBox').hidden=!places;el('trafficBox').hidden=!traffic;
+ panel.classList.toggle('live',traffic);
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(modeName===b.dataset.mode));
+ for(const b of el('presets').children)b.setAttribute('aria-pressed',String(b.dataset.coord===view.q));
+ for(const b of el('tiles').children)b.setAttribute('aria-pressed',String(b.dataset.term===placeTerm));
+ let u;
+ if(traffic){
+  const [lat,lon]=view.q.split(',');
+  u=new URL('https://embed.waze.com/iframe');
+  u.search=new URLSearchParams({lat,lon,zoom:view.zoom});
+ }else{
+  const center=isPoint(view.q);
+  const district=zones.find(z=>z[1]===view.q);
+  const prefix=district?'高雄市'+({'鹽埕':'鹽埕區','旗津':'旗津區','高雄全區':''}[district[0]]??district[0]):view.q;
+  currentQuery=places?(center&&!district?placeTerm+' near '+view.q:prefix+' '+placeTerm):view.q;
+  u=new URL('https://www.google.com/maps');
+  u.search=new URLSearchParams({q:currentQuery,...(places&&center?{ll:view.q}:{}),z:view.zoom,hl:'zh-TW',output:'embed'});
+ }
+ const label=(traffic?'Waze':'Google')+' · '+view.label+(places?' · '+placeTerm:'');
+ frame.title=label;mapLabel.textContent=label;
+ if(frame.src!==u.href)frame.src=u.href;
+ el('mapExternal').textContent=traffic?'Google 車流圖 ↗':'開啟 Google 地圖 ↗';
+ el('hint').textContent=places?'依選定位置搜尋，拖曳不會改變搜尋中心。可開啟 Google 地圖查看完整清單。':traffic?'切換地區可重新置中。若地圖未顯示，可改看 Google 車流圖。':'可拖曳、縮放。探索與車流以選定位置為準。'
+}
+function setMode(name){
+ modeName=name;notice.textContent='';
+ if(name==='traffic'&&!isPoint(view.q)){
+  view=anchor;notice.textContent='目的地只有文字，車流已切回「'+view.label+'」。可選上方區域或重新定位。'
+ }
+ renderMap()
+}
 function showMap(q,label,zoom=15,personal=false,scroll=false){
- view={q,label,zoom,personal};
- const u=new URL('https://www.google.com/maps');
- u.search=new URLSearchParams({q,z:zoom,hl:'zh-TW',output:'embed'});
- frame.title='Google 地圖：'+label;frame.src=u.href;
- mapLabel.textContent='選定位置 · '+label;
- for(const b of el('presets').children)b.setAttribute('aria-pressed',String(b.textContent===label));
+ view={q,label,zoom,personal};if(isPoint(q))anchor=view;
+ setMode(scroll?'map':modeName);
  if(scroll)panel.scrollIntoView({block:'start'})
 }
-for(const b of document.querySelectorAll('[data-zone]')){
- const name=b.textContent.replace('周邊','');
- const choice=button(name,()=>showMap(b.dataset.zone,name,b.dataset.zoom||15));
- choice.setAttribute('aria-pressed',String(name==='鹽埕'));el('presets').append(choice)
+function trafficMap(center,zoom=15){
+ modeName='traffic';showMap(center,center==='22.575,120.317'?'港區':'選取路段',zoom);
+ panel.scrollIntoView({block:'start'})
 }
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
+for(const [name,q,z] of zones){
+ const b=button(name,()=>{locateOnMap=false;showMap(q,name,z)});
+ b.dataset.coord=q;el('presets').append(b)
+}
+renderMap();
 el('expandMap').onclick=()=>{
  const large=panel.classList.toggle('large');
  el('expandMap').textContent=large?'縮回地圖':'⛶ 放大地圖';
  el('expandMap').setAttribute('aria-pressed',String(large));panel.scrollIntoView({block:'start'})
 };
-el('mapExternal').onclick=()=>maps('search',{query:view.q});
+el('mapExternal').onclick=()=>modeName==='traffic'?maps('@',{map_action:'map',center:view.q,zoom:view.zoom,layer:'traffic'}):maps('search',{query:currentQuery});
 el('preview').onclick=()=>{
  const q=dest.value.trim();
  if(!q){msg.textContent='請先輸入目的地。';dest.focus();return}
@@ -157,11 +208,11 @@ el('showLocation').onclick=()=>{
  locateOnMap=true;mapLabel.textContent='正在定位…';el('loc').click()
 };
 function locationChanged(){
- if(locateOnMap&&last)showMap(last,'我的位置',16,true);
+ if(!last&&anchor.personal)anchor={q:zones[0][1],label:'鹽埕',zoom:15,personal:false};
+ if(last&&(locateOnMap||view.personal))showMap(last,'我的位置',16,true);
  else if(!last&&(view.personal||locateOnMap))showMap('22.625,120.285','鹽埕');
  locateOnMap=false;
- el('nearMap').textContent=last?'◎ 查看定位車流':'◎ 定位看附近';
- notice.textContent=last?'已取得位置，點選「查看定位車流」開啟地圖。':'';
+ notice.textContent=last&&!view.personal?'起點已定位，按「在圖上定位」可將地圖切換到目前位置。':'';
  if(snapshot)showSpeeds()
 }
 let snapshot=null,serial=0,roadIndex;
